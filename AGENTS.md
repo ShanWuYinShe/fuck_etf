@@ -21,7 +21,7 @@ A股ETF交易辅助：**脚本只负责采集数据，分析与消息面判断�
 
 重活（配置校验、离线单测）一律交给 GitHub Actions，本地只跑秒级检查。
 完整流程见全局 skill `github-ci-flow`：开发分支推送 → `gh pr create` → `gh pr checks --watch`
-全绿 → `gh pr merge --rebase --delete-branch` → 本地 `git pull --ff-only` 并清理 worktree。
+全绿 → `gh pr merge --rebase --delete-branch` → 本地 `git pull --ff-only`。worktree 交由当前 harness 管理。
 
 - 本地（提交前，秒级）：`python3 scripts/check_config.py`（配置结构与脚本语法离线校验，实测约 0.05s）；改脚本时加 `python3 -m py_compile scripts/<改动脚本>`
 - CI 覆盖（`.github/workflows/ci.yml`，job `check`）：`python3 scripts/check_config.py` + `python3 -m unittest discover -s tests -v`（离线单测，fixtures 为真实接口样本），push 全分支与 PR 均触发
